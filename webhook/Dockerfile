@@ -1,5 +1,5 @@
 # upgrade: npm n8n
-FROM n8nio/n8n:2.47.7
+FROM n8nio/n8n:2.49.9
 
 # Dedicated webhook processor: production webhook traffic keeps flowing
 # while the main instance restarts or redeploys.
