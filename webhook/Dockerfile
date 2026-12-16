@@ -1,5 +1,13 @@
-# upgrade: npm n8n
-FROM n8nio/n8n:2.49.9
+# upgrade: github n8n-io/n8n
+FROM n8nio/n8n:3.6.5
+
+# Railway runs containers as microVMs without /.dockerenv, so n8n 3 thinks it
+# runs outside a container: it logs "Running n8n outside a container is
+# deprecated. Future versions will require Docker" and gives itself a random
+# host ID on every start. The marker tells it the truth.
+USER root
+RUN ["node", "-e", "require('fs').writeFileSync('/.dockerenv', '')"]
+USER node
 
 # Dedicated webhook processor: production webhook traffic keeps flowing
 # while the main instance restarts or redeploys.

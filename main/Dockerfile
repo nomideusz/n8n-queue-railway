@@ -1,12 +1,21 @@
-# upgrade: npm n8n
-FROM n8nio/n8n:2.49.9
+# upgrade: github n8n-io/n8n
+FROM n8nio/n8n:3.6.5
 
-# Main instance: editor UI + API + queue producer. Executions run on the
-# worker service; webhook traffic lands on the webhook service.
+# Railway runs containers as microVMs without /.dockerenv, so n8n 3 thinks it
+# runs outside a container: it logs "Running n8n outside a container is
+# deprecated. Future versions will require Docker" and gives itself a random
+# host ID on every start. The marker tells it the truth.
+USER root
+RUN ["node", "-e", "require('fs').writeFileSync('/.dockerenv', '')"]
+USER node
+
+# Main instance: editor UI + API + queue producer. In n8n 3 every execution,
+# manual runs from the editor included, goes to the worker service; webhook
+# traffic lands on the webhook service. Binary data defaults to Postgres
+# ("database") in queue mode, so main, worker and webhook all see the same files.
 # QUEUE_BULL_REDIS_DUALSTACK is required on Railway: BullMQ's ioredis
 # defaults to IPv4 and Railway private DNS is IPv6-only.
 ENV EXECUTIONS_MODE=queue \
-    OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true \
     DB_TYPE=postgresdb \
     DB_POSTGRESDB_PORT=5432 \
     DB_POSTGRESDB_DATABASE=n8n \
@@ -15,5 +24,4 @@ ENV EXECUTIONS_MODE=queue \
     QUEUE_BULL_REDIS_DUALSTACK=true \
     N8N_PROTOCOL=https \
     N8N_PORT=5678 \
-    N8N_PROXY_HOPS=1 \
-    N8N_RUNNERS_ENABLED=true
+    N8N_PROXY_HOPS=1
