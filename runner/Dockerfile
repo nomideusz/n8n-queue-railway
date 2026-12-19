@@ -1,5 +1,5 @@
 # upgrade: github n8n-io/n8n
-FROM n8nio/runners:3.6.5
+FROM n8nio/runners:3.6.8
 
 # Task runners for the worker: n8n's launcher starts a JavaScript and a Python
 # runner on demand, so Code nodes run here instead of inside the worker, and

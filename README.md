@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-queue?utm_medium=integration&utm_source=button&utm_campaign=n8n-queue)
 
-[n8n](https://github.com/n8n-io/n8n) is the workflow automation platform: connect 400+ services, build AI agents, and automate anything from webhooks to scheduled jobs. This template runs **n8n 3.6.5** in **queue mode**, n8n's production architecture. It has a separate editor, worker, webhook processor and task runner, so a heavy workflow or a redeploy never takes the rest down.
+[n8n](https://github.com/n8n-io/n8n) is the workflow automation platform: connect 400+ services, build AI agents, and automate anything from webhooks to scheduled jobs. This template runs **n8n 3.6.8** in **queue mode**, n8n's production architecture. It has a separate editor, worker, webhook processor and task runner, so a heavy workflow or a redeploy never takes the rest down.
 
 - **n8n 3**, the current major: the editor, worker, webhook processor and runner always run the same version.
 - **Python and JavaScript Code nodes** run in their own task-runner service, n8n's recommended setup. The stock n8n image has no Python.
@@ -39,10 +39,10 @@ Service map:
 
 | Service | Image | Role |
 |---|---|---|
-| main | `n8nio/n8n:3.6.5` | Editor UI + API + queue producer, public domain, volume at `/home/node/.n8n` |
-| worker | `n8nio/n8n:3.6.5` (CMD `worker`) | Runs every execution; hosts the task broker for the runner |
-| runner | `n8nio/runners:3.6.5` | JavaScript and Python Code nodes for the worker |
-| webhook | `n8nio/n8n:3.6.5` (CMD `webhook`) | Receives production webhooks, public domain |
+| main | `n8nio/n8n:3.6.8` | Editor UI + API + queue producer, public domain, volume at `/home/node/.n8n` |
+| worker | `n8nio/n8n:3.6.8` (CMD `worker`) | Runs every execution; hosts the task broker for the runner |
+| runner | `n8nio/runners:3.6.8` | JavaScript and Python Code nodes for the worker |
+| webhook | `n8nio/n8n:3.6.8` (CMD `webhook`) | Receives production webhooks, public domain |
 | postgres | `pgvector/pgvector:pg16` | Workflows, credentials, executions, binary data + vector store, on a volume |
 | redis | `redis:7-alpine` | Bull queue (append-only, on a volume) |
 

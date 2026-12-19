@@ -1,5 +1,5 @@
 # upgrade: github n8n-io/n8n
-FROM n8nio/n8n:3.6.5
+FROM n8nio/n8n:3.6.8
 
 # Railway runs containers as microVMs without /.dockerenv, so n8n 3 thinks it
 # runs outside a container: it logs "Running n8n outside a container is
